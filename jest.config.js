@@ -2,7 +2,7 @@ module.exports = {
   testEnvironment: 'node',
   roots: ['<rootDir>/tests'],
   transform: {
-    '^.+\\.ts$': ['ts-jest', { diagnostics: { warnOnly: true } }],
+    '^.+\\.ts$': 'ts-jest',
   },
   setupFiles: ['<rootDir>/tests/setupEnvironment.ts'],
   testTimeout: 30000,
