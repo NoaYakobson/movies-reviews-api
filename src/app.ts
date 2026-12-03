@@ -3,6 +3,7 @@ import cors from 'cors';
 import { errorHandler } from './middleware/errorHandler';
 import { notFoundHandler } from './middleware/notFoundHandler';
 import { authRouter } from './routes/authRoutes';
+import { movieRouter } from './routes/movieRoutes';
 
 export function createApp() {
   const app = express();
@@ -15,6 +16,7 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRouter);
+  app.use('/api/movies', movieRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
