@@ -8,7 +8,7 @@ export async function listMovies(request: Request, response: Response) {
 }
 
 export async function getMovie(request: Request, response: Response) {
-  const movie = await movieService.getMovieById(request.params.id);
+  const movie = await movieService.getMovieDetails(request.params.id);
   response.json({ movie });
 }
 

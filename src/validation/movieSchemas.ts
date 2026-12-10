@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { paginationQuerySchema } from './commonSchemas';
 
 const FIRST_MOVIE_YEAR = 1888;
 const latestAllowedYear = new Date().getFullYear() + 10;
@@ -22,14 +23,12 @@ export const updateMovieSchema = z
   .partial()
   .refine((changes) => Object.keys(changes).length > 0, 'At least one field is required');
 
-export const movieQuerySchema = z.object({
+export const movieQuerySchema = paginationQuerySchema.extend({
   search: optionalSearchText,
   genre: optionalSearchText,
   director: optionalSearchText,
   actor: optionalSearchText,
   year: z.coerce.number().pipe(releaseYearSchema).optional(),
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(100).default(10),
 });
 
 export type CreateMovieInput = z.infer<typeof createMovieSchema>;

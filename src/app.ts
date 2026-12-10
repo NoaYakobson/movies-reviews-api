@@ -4,6 +4,7 @@ import { errorHandler } from './middleware/errorHandler';
 import { notFoundHandler } from './middleware/notFoundHandler';
 import { authRouter } from './routes/authRoutes';
 import { movieRouter } from './routes/movieRoutes';
+import { movieReviewRouter, reviewRouter } from './routes/reviewRoutes';
 
 export function createApp() {
   const app = express();
@@ -16,7 +17,9 @@ export function createApp() {
   });
 
   app.use('/api/auth', authRouter);
+  app.use('/api/movies/:movieId/reviews', movieReviewRouter);
   app.use('/api/movies', movieRouter);
+  app.use('/api/reviews', reviewRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
