@@ -6,5 +6,5 @@ module.exports = {
   },
   setupFiles: ['<rootDir>/tests/setupEnvironment.ts'],
   testTimeout: 30000,
-  collectCoverageFrom: ['src/**/*.ts', '!src/server.ts'],
+  collectCoverageFrom: ['src/**/*.ts', '!src/server.ts', '!src/scripts/**'],
 };
