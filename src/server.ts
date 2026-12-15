@@ -8,6 +8,7 @@ async function startServer() {
 
   app.listen(env.port, () => {
     console.log(`Server running on http://localhost:${env.port}`);
+    console.log(`API documentation on http://localhost:${env.port}/api-docs`);
   });
 }
 
