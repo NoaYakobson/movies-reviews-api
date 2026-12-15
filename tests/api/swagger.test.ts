@@ -1,5 +1,6 @@
 import request from 'supertest';
 import { createApp } from '../../src/app';
+import { listRegisteredEndpoints } from '../helpers/registeredEndpoints';
 
 const app = createApp();
 
@@ -13,6 +14,8 @@ interface OpenApiDocument {
   paths: Record<string, Record<string, DocumentedOperation>>;
   components: { securitySchemes: Record<string, unknown> };
 }
+
+const documentationEndpoint = 'get /api-docs.json';
 
 const publicEndpoints = [
   'get /health',
@@ -68,14 +71,23 @@ describe('Swagger documentation', () => {
     });
   });
 
-  it('documents exactly the endpoints of the API', async () => {
+  it('documents exactly the endpoints registered in the server', async () => {
     const document = await fetchOpenApiDocument();
 
     const documentedEndpoints = Object.entries(document.paths).flatMap(([path, operations]) =>
       Object.keys(operations).map((method) => `${method} ${path}`),
     );
 
-    expect(documentedEndpoints.sort()).toEqual([...publicEndpoints, ...protectedEndpoints].sort());
+    const registeredEndpoints = listRegisteredEndpoints(app).filter(
+      (endpoint) => endpoint !== documentationEndpoint,
+    );
+
+    expect(documentedEndpoints.sort()).toEqual(registeredEndpoints.sort());
+  });
+
+  it('checks the access rules of every registered endpoint', () => {
+    const checkedEndpoints = [documentationEndpoint, ...publicEndpoints, ...protectedEndpoints];
+    expect(checkedEndpoints.sort()).toEqual(listRegisteredEndpoints(app).sort());
   });
 
   it.each(protectedEndpoints)('requires a token and documents 401 for %s', async (endpoint) => {
